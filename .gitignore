@@ -1,0 +1,29 @@
+# .NET build output
+bin/
+obj/
+out/
+
+# .NET user-specific
+*.user
+*.userosscache
+*.suo
+
+# Rider / VS
+.vs/
+.idea/
+*.DotSettings.user
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Postgres data volume (docker-compose)
+db/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
