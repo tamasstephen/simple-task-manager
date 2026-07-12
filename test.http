@@ -1,0 +1,8 @@
+POST http://localhost:5059/task 
+content-type: application/json
+
+{
+    "Id": 1,
+    "Name": "first",
+    "TaskStatus": 0
+}

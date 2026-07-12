@@ -1,6 +1,6 @@
-namespace TaksManager.Services;
+namespace TaskManager.Services;
 
-class Task()
+class TaskData()
 {
     public int Id { get; set; }
     public string? Name { get; set; }

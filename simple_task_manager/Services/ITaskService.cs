@@ -1,7 +1,8 @@
-namespace Taskmanager.Services;
+namespace TaskManager.Services;
 
 interface ITaskService
 {
-    Task CreateTask();
-    Task GetTask();
+    public TaskData CreateTask(TaskData task);
+    
+    public List<TaskData> GetTasks();
 }

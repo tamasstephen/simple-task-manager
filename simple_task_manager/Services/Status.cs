@@ -1,4 +1,4 @@
-namespace TaksManager.Services;
+namespace TaskManager.Services;
 
 public enum Status
 {
