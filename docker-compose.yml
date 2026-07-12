@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:18.4
+    env_file:
+      - path: ./.env
+        required: true
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+    ports:
+      - 5432:5432
+    volumes:
+      - ./db:/var/lib/postgresql
