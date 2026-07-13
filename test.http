@@ -3,6 +3,6 @@ content-type: application/json
 
 {
     "Id": 1,
-    "Name": "first",
-    "TaskStatus": 0
+    "Name": "Wow yeah",
+    "Status": 1
 }

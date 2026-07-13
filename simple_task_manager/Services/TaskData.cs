@@ -1,8 +1,13 @@
 namespace TaskManager.Services;
 
-class TaskData()
-{
-    public int Id { get; set; }
-    public string? Name { get; set; }
-    public Status TaskStatus {get; set;}
-}
+public record TaskData(
+    int Id,
+    string Name,
+    Status Status
+);
+
+public record TaskRow(
+    long Id,
+    string Name,
+    string Status
+);
