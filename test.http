@@ -1,8 +1,19 @@
-POST http://localhost:5059/task 
+POST http://localhost:5059/ticket
 content-type: application/json
 
 {
     "Id": 1,
     "Name": "Wow yeah",
     "Status": 1
+}
+
+###
+
+PATCH http://localhost:5059/ticket/2
+content-type: application/json
+
+{
+    "Id": 2,
+    "Name": "I am the updated ticket",
+    "Status": 0
 }

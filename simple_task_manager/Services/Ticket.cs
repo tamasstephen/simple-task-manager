@@ -1,12 +1,12 @@
-namespace TaskManager.Services;
+namespace TicketManager.Services;
 
-public record TaskData(
+public record Ticket(
     int Id,
     string Name,
     Status Status
 );
 
-public record TaskRow(
+public record TicketRow(
     long Id,
     string Name,
     string Status
