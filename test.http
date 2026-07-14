@@ -2,9 +2,20 @@ POST http://localhost:5059/ticket
 content-type: application/json
 
 {
-    "Id": 1,
-    "Name": "Wow yeah",
-    "Status": 1
+    "Id": 0,
+    "Name": "third",
+    "Status": 2
+}
+
+###
+
+POST http://localhost:5059/ticket
+content-type: application/json
+
+{
+    "Id": 0,
+    "Name": "bad request",
+    "Status": 100
 }
 
 ###

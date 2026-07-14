@@ -4,9 +4,12 @@ DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddExceptionHandler<TicketExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddScoped<ITicketService, TicketService>();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
 app.MapGet("/", (ITicketService service) =>
 {

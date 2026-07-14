@@ -1,6 +1,7 @@
 using Data.Connection;
 using Dapper;
 using Npgsql;
+using TicketManager.Exceptions;
 
 namespace TicketManager.Services;
 
@@ -38,7 +39,8 @@ class TicketService: ITicketService
             id = @Id
         RETURNING *;
         """;
-        var result = _connection.QuerySingle<TicketRow>(sql, ticket);
+        var args = new {id, name=ticket.Name, status=MapStatus(ticket.Status)};
+        var result = _connection.QuerySingle<TicketRow>(sql, args);
         return MapSingleTicketRowToTicket(result);
     }
 
@@ -47,8 +49,7 @@ class TicketService: ITicketService
         Status.IN_PROGRESS => "IN_PROGRESS",
         Status.DONE => "DONE",
         Status.TODO => "TODO",
-        //_ => throw new Exception($"Unknown enum status {status}")
-        _ => "TODO"
+        _ => throw new InvalidStatusException($"Unknown enum status {status}")
     };
 
     private static Status ParseStatus(string status) => status switch
@@ -56,8 +57,7 @@ class TicketService: ITicketService
         "IN_PROGRESS" => Status.IN_PROGRESS,
         "DONE" => Status.DONE,
         "TODO" => Status.TODO,
-        //_ => throw new Exception($"Unknown string status: {status}")
-        _ => Status.TODO
+        _ => throw new InvalidStatusException($"Unknown string status: {status}")
     };
 
     private static Ticket MapSingleTicketRowToTicket(TicketRow ticketRow)
@@ -69,5 +69,4 @@ class TicketService: ITicketService
             newStatus
         );
     }
-    
 }
