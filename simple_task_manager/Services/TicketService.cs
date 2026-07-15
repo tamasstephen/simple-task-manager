@@ -44,6 +44,21 @@ class TicketService: ITicketService
         return MapSingleTicketRowToTicket(result);
     }
 
+    public bool DeleteTicket(int id)
+    {
+        var sql = """
+        DELETE FROM task
+        WHERE id = @Id;
+        """;
+        var args = new {id};
+        var rowsAffected = _connection.Execute(sql, args);
+        if (rowsAffected < 1)
+        {
+            throw new ItemNotFoundException($"Item with id {id} not found!");
+        }
+        return true;
+    }
+
     private static string MapStatus(Status status) => status switch
     {
         Status.IN_PROGRESS => "IN_PROGRESS",

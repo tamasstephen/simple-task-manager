@@ -10,6 +10,24 @@ public class TicketExceptionHandler : IExceptionHandler
     {
         _problemDetailsService = problemDetailsService;
     }
+
+    private ProblemDetails MapProblemDetails(Exception ex)
+    {
+        return ex switch
+        {
+            InvalidStatusException or ItemNotFoundException => new ProblemDetails
+            {
+                Type = ex.GetType().Name,
+                Title = "An error occurred",
+                Detail = ex.Message
+            },
+            _ => new ProblemDetails
+            {
+                Type = "InternalServerError",
+                Title = "An error occurred"
+            }
+        };
+    }
     public async ValueTask<bool> TryHandleAsync(
             HttpContext httpContext,
             Exception exception,
@@ -18,19 +36,15 @@ public class TicketExceptionHandler : IExceptionHandler
         httpContext.Response.StatusCode = exception switch
         {
             InvalidStatusException => StatusCodes.Status400BadRequest,
+            ItemNotFoundException => StatusCodes.Status404NotFound,
             _ => StatusCodes.Status500InternalServerError
         };
 
         return await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext{
             HttpContext = httpContext,
             Exception = exception,
-            ProblemDetails = new ProblemDetails
-            {
-                Type = exception.GetType().Name,
-                Title = "An error occured",
-                Detail = exception.Message
-            }
-           }
+            ProblemDetails = MapProblemDetails(exception)
+                }
         );
     }
 
