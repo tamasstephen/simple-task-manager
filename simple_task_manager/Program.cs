@@ -1,23 +1,33 @@
-using TaskManager.Services;
+using TicketManager.Services;
 
 DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddScoped<ITaskService, TaskService>();
+builder.Services.AddExceptionHandler<TicketExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.AddScoped<ITicketService, TicketService>();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
-app.MapGet("/", (ITaskService service) =>
+app.MapGet("/", (ITicketService service) =>
 {
-    var tasks = service.GetTasks();
+    var tasks = service.GetTickets();
     return TypedResults.Ok(tasks);
 });
 
-app.MapPost("/task", (ITaskService service, TaskData task) =>
+app.MapPost("/ticket", (ITicketService service, Ticket task) =>
 {
-    var createdTask = service.CreateTask(task);
+    var createdTask = service.CreateTicket(task);
     return TypedResults.Ok(createdTask);
+});
+
+app.MapPatch("/ticket/{id}", (int id, ITicketService service, Ticket ticket) =>
+{
+    var result = service.UpdateTicket(id, ticket);
+    return TypedResults.Ok(result);
+
 });
 
 app.Run();

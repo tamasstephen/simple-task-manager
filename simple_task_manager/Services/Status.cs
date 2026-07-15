@@ -1,4 +1,4 @@
-namespace TaskManager.Services;
+namespace TicketManager.Services;
 
 public enum Status
 {
