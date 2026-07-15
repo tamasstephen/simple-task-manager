@@ -30,4 +30,10 @@ app.MapPatch("/ticket/{id}", (int id, ITicketService service, Ticket ticket) =>
 
 });
 
+app.MapDelete("/ticket/{id}", (int id, ITicketService service) =>
+{
+    service.DeleteTicket(id);
+    return TypedResults.NoContent();
+});
+
 app.Run();
