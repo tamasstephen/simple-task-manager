@@ -56,7 +56,7 @@ class TicketService: ITicketService
         {
             throw new ItemNotFoundException($"Item with id {id} not found!");
         }
-        return false;
+        return true;
     }
 
     private static string MapStatus(Status status) => status switch

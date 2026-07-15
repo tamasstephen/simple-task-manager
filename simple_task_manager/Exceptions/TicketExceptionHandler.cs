@@ -18,14 +18,13 @@ public class TicketExceptionHandler : IExceptionHandler
             InvalidStatusException or ItemNotFoundException => new ProblemDetails
             {
                 Type = ex.GetType().Name,
-                Title = "An error occured",
+                Title = "An error occurred",
                 Detail = ex.Message
             },
             _ => new ProblemDetails
             {
-                Type = "BadRequest",
-                Title = "An error occured",
-                Detail = "Bad Request"
+                Type = "InternalServerError",
+                Title = "An error occurred"
             }
         };
     }
